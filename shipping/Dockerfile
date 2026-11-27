@@ -4,7 +4,7 @@ WORKDIR /app
 COPY pom.xml .
 COPY src ./src
 RUN mvn clean package
-RUN mvn target/*.jar shipping.jar 
+RUN mv target/*.jar shipping.jar 
 ENV CART_ENDPOINT="cart:8080" \
      DB_HOST="mysql"
 CMD ["java", "-jar", "shipping.jar"]
